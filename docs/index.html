@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bouclier Anti-Arnaque : protégez vos proches des faux supports Microsoft</title>
+<meta name="description" content="Programme gratuit pour Windows qui protège les personnes peu à l'aise avec l'ordinateur contre les fausses alertes « Votre ordinateur est bloqué, appelez le support Microsoft ».">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><path d='M50 5 L90 20 V50 C90 75 70 90 50 97 C30 90 10 75 10 50 V20 Z' fill='%23c62828'/><text x='50' y='66' font-size='42' text-anchor='middle' fill='white' font-family='Arial' font-weight='bold'>!</text></svg>">
+<style>
+  :root {
+    --rouge: #c62828; --rouge-fonce: #8e1b1b; --vert: #1b7a3a;
+    --encre: #1d1d1f; --gris: #55585e; --fond: #f6f4f0; --carte: #fff;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; font: 19px/1.6 "Segoe UI", system-ui, Arial, sans-serif; color: var(--encre); background: var(--fond); }
+  a { color: var(--rouge-fonce); }
+  .large { max-width: 980px; margin: 0 auto; padding: 0 22px; }
+  header { background: var(--encre); color: #fff; padding: 56px 0 64px; }
+  .marque { display: flex; align-items: center; gap: 12px; font-weight: 700; font-size: 18px; letter-spacing: .02em; opacity: .9; }
+  .marque svg { width: 34px; height: 34px; }
+  h1 { font-size: clamp(32px, 5vw, 50px); line-height: 1.15; margin: 26px 0 16px; max-width: 18ch; }
+  .chapeau { font-size: 21px; max-width: 46ch; color: #d9d9de; margin: 0 0 32px; }
+  .bouton { display: inline-flex; align-items: center; gap: 12px; background: var(--rouge); color: #fff; text-decoration: none;
+            font-size: 22px; font-weight: 700; padding: 18px 30px; border-radius: 12px; box-shadow: 0 4px 0 var(--rouge-fonce); }
+  .bouton:hover { background: #d63333; }
+  .bouton:focus-visible { outline: 4px solid #ffd54f; outline-offset: 3px; }
+  .bouton svg { width: 26px; height: 26px; }
+  .sous-bouton { font-size: 16px; color: #b8b8bf; margin-top: 14px; }
+  .sous-bouton a { color: #fff; }
+  section { padding: 56px 0; }
+  h2 { font-size: 30px; line-height: 1.25; margin: 0 0 22px; }
+  .grille { display: grid; gap: 20px; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); }
+  .grille.etapes { grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); }
+  .carte { background: var(--carte); border-radius: 14px; padding: 24px; border: 1px solid #e4e0d8; }
+  .carte h3 { margin: 0 0 8px; font-size: 21px; }
+  .carte p { margin: 0; color: var(--gris); }
+  .num { display: inline-grid; place-items: center; width: 40px; height: 40px; border-radius: 50%;
+         background: var(--encre); color: #fff; font-weight: 700; margin-bottom: 12px; }
+  .encadre { background: #fff8e1; border-left: 6px solid #f2a900; padding: 18px 22px; border-radius: 8px; margin-top: 24px; }
+  .encadre strong { display: block; margin-bottom: 4px; }
+  .duo { display: grid; gap: 28px; grid-template-columns: 1fr 1fr; align-items: center; }
+  @media (max-width: 760px) { .duo { grid-template-columns: 1fr; } }
+  .legende { color: var(--gris); font-size: 16px; margin-top: 12px; }
+  /* Fausse arnaque */
+  .ecran { background: #0a3d91; color: #fff; border-radius: 10px; padding: 22px; font-size: 15px; line-height: 1.4;
+           border: 8px solid #2b2b2e; box-shadow: 0 10px 30px rgba(0,0,0,.2); position: relative; }
+  .ecran b { font-size: 19px; display: block; margin-bottom: 8px; }
+  .ecran .tel { font-size: 22px; font-weight: 700; margin-top: 10px; }
+  .tampon { position: absolute; top: 14px; right: -10px; transform: rotate(8deg); background: var(--rouge); color: #fff;
+            font-weight: 800; padding: 6px 14px; border-radius: 6px; font-size: 16px; }
+  /* Alerte du bouclier */
+  .alerte { background: var(--rouge); color: #fff; border-radius: 12px; padding: 26px; text-align: center; box-shadow: 0 10px 30px rgba(198,40,40,.3); }
+  .alerte .titre { font-size: 24px; font-weight: 800; margin-bottom: 8px; }
+  .alerte .faux-bouton { display: inline-block; background: #fff; color: var(--rouge-fonce); font-weight: 800;
+                         padding: 12px 22px; border-radius: 10px; margin-top: 14px; font-size: 18px; }
+  .stop { display: inline-grid; place-items: center; width: 88px; height: 88px; background: var(--rouge); color: #fff; font-weight: 900;
+          clip-path: polygon(30% 0, 70% 0, 100% 30%, 100% 70%, 70% 100%, 30% 100%, 0 70%, 0 30%); font-size: 20px; }
+  ul.coches { list-style: none; padding: 0; margin: 0; }
+  ul.coches li { padding-left: 34px; position: relative; margin-bottom: 10px; }
+  ul.coches li::before { content: "✓"; position: absolute; left: 0; top: 0; color: var(--vert); font-weight: 900; font-size: 22px; }
+  .regles { background: var(--encre); color: #fff; }
+  .regles .carte { background: #2a2a2e; border-color: #3a3a40; }
+  .regles .carte p { color: #cfcfd6; }
+  .regles .carte h3 { color: #fff; }
+  details { background: var(--carte); border: 1px solid #e4e0d8; border-radius: 12px; padding: 16px 22px; margin-bottom: 12px; }
+  summary { font-weight: 700; cursor: pointer; font-size: 20px; }
+  details p { color: var(--gris); margin: 12px 0 0; }
+  footer { padding: 34px 0 48px; color: var(--gris); font-size: 16px; border-top: 1px solid #e0dcd3; }
+  code { background: #ece8e0; padding: 1px 6px; border-radius: 5px; font-size: .9em; }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="large">
+    <div class="marque">
+      <svg viewBox="0 0 100 100" aria-hidden="true"><path d="M50 5 L90 20 V50 C90 75 70 90 50 97 C30 90 10 75 10 50 V20 Z" fill="#c62828"/><text x="50" y="66" font-size="42" text-anchor="middle" fill="white" font-family="Arial" font-weight="bold">!</text></svg>
+      Bouclier Anti-Arnaque
+    </div>
+    <h1>Protégez vos proches des faux supports Microsoft</h1>
+    <p class="chapeau">« Votre ordinateur est bloqué, appelez immédiatement le support ». Ce petit programme gratuit repère ces fausses alertes et aide à les fermer en un clic, sans rien à comprendre.</p>
+    <a class="bouton" href="https://github.com/imacnop/bouclier-anti-arnaque/releases/latest/download/BouclierAntiArnaque.exe">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12M6 10l6 6 6-6M4 21h16"/></svg>
+      Télécharger pour Windows
+    </a>
+    <p class="sous-bouton">Gratuit · moins de 50 Ko · Windows 10 et 11 · <a href="https://github.com/imacnop/bouclier-anti-arnaque">code source ouvert</a></p>
+  </div>
+</header>
+
+<section>
+  <div class="large">
+    <h2>L'arnaque, et ce que fait le bouclier</h2>
+    <div class="duo">
+      <div>
+        <div class="ecran" role="img" aria-label="Exemple de fausse alerte : écran bleu avec un numéro de téléphone">
+          <span class="tampon">FAUX</span>
+          <b>⚠ Sécurité Windows : virus détecté</b>
+          Votre ordinateur a été bloqué pour votre sécurité. N'éteignez pas l'ordinateur.
+          Appelez immédiatement le support technique Microsoft :
+          <div class="tel">☎ 09 XX XX XX XX</div>
+        </div>
+        <p class="legende">La page prend tout l'écran, fait parfois du bruit et affiche un numéro. Au bout du fil, de faux techniciens demandent l'accès à l'ordinateur ou une carte bancaire.</p>
+      </div>
+      <div>
+        <div class="alerte" role="img" aria-label="Fenêtre rouge du Bouclier Anti-Arnaque">
+          <div class="titre">⚠ Attention : arnaque probable</div>
+          C'est presque sûrement une ARNAQUE : votre ordinateur va bien.<br>N'appelez aucun numéro. Ne tapez aucun code.
+          <div class="faux-bouton">Fermer l'arnaque maintenant</div>
+        </div>
+        <p class="legende">Le bouclier repère la fausse alerte et affiche cette fenêtre. Un seul gros bouton : la page disparaît et ne revient pas.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section style="padding-top:0">
+  <div class="large">
+    <h2>Installation en 2 minutes</h2>
+    <p style="margin-top:-8px;color:var(--gris)">À faire une fois, par vous ou par la personne que vous aidez.</p>
+    <div class="grille etapes">
+      <div class="carte"><span class="num">1</span><h3>Télécharger</h3><p>Cliquez sur le bouton rouge ci-dessus pour récupérer <code>BouclierAntiArnaque.exe</code>.</p></div>
+      <div class="carte"><span class="num">2</span><h3>Double-cliquer</h3><p>Ouvrez le fichier téléchargé. Une petite fenêtre d'installation s'affiche.</p></div>
+      <div class="carte"><span class="num">3</span><h3>Indiquer un proche</h3><p>Facultatif : le prénom et le téléphone de la personne à appeler en cas de doute.</p></div>
+      <div class="carte"><span class="num">4</span><h3>Installer</h3><p>Cliquez sur « Installer la protection ». C'est terminé, il n'y a plus rien à faire.</p></div>
+    </div>
+    <div class="encadre">
+      <strong>Windows affiche « Windows a protégé votre ordinateur » ?</strong>
+      C'est normal pour un petit programme gratuit qui n'est pas encore signé. Cliquez sur « Informations complémentaires », puis sur « Exécuter quand même ».
+    </div>
+  </div>
+</section>
+
+<section style="padding-top:0">
+  <div class="large">
+    <h2>Ce qu'il fait</h2>
+    <div class="duo">
+      <ul class="coches">
+        <li><strong>Il surveille tout seul</strong>, dès que l'ordinateur démarre.</li>
+        <li><strong>Il prévient sans rien casser</strong> : rien n'est fermé tant que la personne ne clique pas.</li>
+        <li><strong>Un panneau STOP sur le Bureau</strong> (ou les touches Ctrl+Alt+A) ferme Internet d'un coup si une arnaque n'a pas été repérée.</li>
+        <li><strong>Un message rassurant</strong> s'affiche ensuite, avec le numéro de votre proche et celui de Card Stop.</li>
+        <li><strong>Aucune donnée n'est envoyée</strong> : le programme n'utilise pas Internet.</li>
+      </ul>
+      <div style="text-align:center">
+        <div class="stop">STOP</div>
+        <p class="legende" style="margin:10px auto 0;max-width:30ch">Le raccourci « STOP ARNAQUE » posé sur le Bureau. Un double-clic suffit.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="regles">
+  <div class="large">
+    <h2>À retenir, avec ou sans le bouclier</h2>
+    <div class="grille">
+      <div class="carte"><h3>Microsoft n'appelle jamais</h3><p>Et n'affiche jamais de numéro de téléphone dans une page Internet. Un écran qui demande d'appeler est toujours une arnaque.</p></div>
+      <div class="carte"><h3>Ne rien installer</h3><p>Ne laissez jamais un inconnu prendre le contrôle de l'ordinateur (AnyDesk, TeamViewer…), même s'il se présente comme un technicien.</p></div>
+      <div class="carte"><h3>Déjà donné sa carte ?</h3><p>Appelez tout de suite <strong>Card Stop : 078 170 170</strong> (Belgique) pour bloquer la carte, puis votre banque.</p></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="large">
+    <h2>Questions fréquentes</h2>
+    <details><summary>C'est vraiment gratuit ?</summary><p>Oui, totalement, sans publicité ni abonnement. Le code est public (licence MIT) : tout le monde peut vérifier ce qu'il fait.</p></details>
+    <details><summary>Est-ce que ça remplace un antivirus ?</summary><p>Non. Il s'occupe d'une seule chose, les fausses alertes au faux support. Gardez la protection de Windows (Microsoft Defender) activée.</p></details>
+    <details><summary>Il repère toutes les arnaques ?</summary><p>Non. Il lit le titre de la fenêtre affichée (mots typiques, numéro de téléphone, plein écran). Si une arnaque passe inaperçue, le panneau STOP du Bureau reste la solution.</p></details>
+    <details><summary>Qu'est-ce que le bouton STOP ferme ?</summary><p>Tous les navigateurs (Edge, Chrome, Firefox…), et il efface les onglets à rouvrir pour que l'arnaque ne revienne pas. Les onglets ouverts à ce moment-là sont donc perdus.</p></details>
+    <details><summary>Comment l'enlever ?</summary><p>Clic droit sur le panneau STOP près de l'horloge, puis « Désactiver la protection ». Le démarrage automatique et le raccourci sont retirés.</p></details>
+    <details><summary>Qu'est-ce que l'installation modifie ?</summary><p>Elle copie le programme dans <code>%LOCALAPPDATA%\BouclierAntiArnaque</code>, ajoute le raccourci « STOP ARNAQUE » sur le Bureau et le démarrage automatique avec Windows. Rien d'autre.</p></details>
+  </div>
+</section>
+
+<footer>
+  <div class="large">
+    Bouclier Anti-Arnaque · logiciel libre (licence MIT) ·
+    <a href="https://github.com/imacnop/bouclier-anti-arnaque">code source et versions sur GitHub</a>.
+    Projet indépendant, sans lien avec Microsoft.
+  </div>
+</footer>
+
+</body>
+</html>
