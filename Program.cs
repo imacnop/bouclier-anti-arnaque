@@ -11,7 +11,7 @@ using System.Windows.Forms;
 
 [assembly: AssemblyTitle("Bouclier Anti-Arnaque")]
 [assembly: AssemblyProduct("Bouclier Anti-Arnaque")]
-[assembly: AssemblyVersion("1.0.0.0")]
+[assembly: AssemblyVersion("1.0.1.0")]
 
 static class Program
 {
