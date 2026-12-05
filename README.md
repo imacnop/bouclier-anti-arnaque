@@ -3,6 +3,8 @@
 Un petit programme gratuit pour Windows qui protège les personnes peu à l'aise avec l'ordinateur
 contre les **fausses alertes** du type « Votre ordinateur est bloqué, appelez le support Microsoft ».
 
+**Page de présentation : https://imacnop.github.io/bouclier-anti-arnaque/**
+
 ## Installer (2 minutes)
 
 1. Téléchargez **`BouclierAntiArnaque.exe`** dans la [dernière version](../../releases/latest).
