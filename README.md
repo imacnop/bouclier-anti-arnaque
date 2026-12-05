@@ -26,6 +26,29 @@ contre les **fausses alertes** du type « Votre ordinateur est bloqué, appelez 
 Pour retirer la protection : clic droit sur le panneau STOP près de l'horloge,
 puis « Désactiver la protection ».
 
+## Ce que l'installation modifie
+
+- Copie le programme dans `%LOCALAPPDATA%\BouclierAntiArnaque` (avec `contact.txt` si un proche est indiqué).
+- Ajoute le raccourci « STOP ARNAQUE » sur le Bureau.
+- Ajoute le démarrage automatique de la surveillance
+  (`HKCU\Software\Microsoft\Windows\CurrentVersion\Run`, valeur `BouclierAntiArnaque`).
+- Quand la personne déclenche le bouton STOP : ferme les navigateurs et efface leurs onglets à
+  restaurer (sinon l'arnaque reviendrait). Les onglets ouverts sont donc perdus.
+
+« Désactiver la protection » (ou `BouclierAntiArnaque.exe /desinstaller`) retire le démarrage
+automatique et le raccourci, et arrête la surveillance.
+
+## Vie privée
+
+This program will not transfer any information to other networked systems unless specifically
+requested by the user or the person installing or operating it.
+
+(Le programme n'envoie aucune information sur Internet. Il n'a aucune connexion réseau.)
+
+## Équipe
+
+Auteur, relecteur et approbateur des versions : [imacnop](https://github.com/imacnop).
+
 ## Pour les curieux
 
 - Code en C# (fichiers `Program.cs`, `Veille.cs`, `Installation.cs`), compilé avec le
