@@ -47,14 +47,27 @@ public static class Detecteur
         "appelez le support", "appelez microsoft", "appelez immediatement", "contactez le support",
         "support technique microsoft", "assistance technique microsoft", "numero gratuit",
         "computer has been blocked", "computer is blocked", "computer has been locked", "pc has been blocked",
-        "computer is infected", "call microsoft", "call support", "call the support", "toll free"
+        "computer is infected", "call microsoft", "call support", "call the support", "toll free",
+        "ordinateur a ete verrouille", "ordinateur est verrouille", "pc a ete verrouille", "pc est verrouille",
+        "acces a ce systeme", "systeme infecte", "systeme est infecte", "logiciel espion de type",
+        "appeler l'assistance", "appelez l'assistance", "appelez le support", "contactez l'assistance"
+    };
+    // Une « marque » de sécurité + un mot d'alarme dans le même titre = fausse alerte typique
+    // (ex. « Windows-Defender - Avertissement de sécurité »), même sans plein écran.
+    static readonly string[] Marques = {
+        "defender", "securite windows", "windows security", "centre de securite", "security center",
+        "pare feu", "firewall"
+    };
+    static readonly string[] Alarmes = {
+        "avertissement", "alerte", "alert", "warning", "bloque", "blocked", "infecte", "infected",
+        "verrouille", "locked", "menace", "threat", "virus", "cheval de troie", "trojan", "espion", "spyware"
     };
     // Suspects seulement si la page est en plein écran ou affiche un numéro de téléphone.
     static readonly string[] Faibles = {
         "windows defender", "microsoft defender", "securite windows", "windows security",
         "support microsoft", "microsoft support", "assistance windows", "windows support",
         "alerte de securite", "alerte securite", "security alert", "security warning", "avertissement de securite",
-        "pare-feu", "firewall", "cheval de troie", "trojan", "spyware", "logiciel espion", "pornographique",
+        "pare feu", "firewall", "cheval de troie", "trojan", "spyware", "logiciel espion", "pornographique",
         "erreur critique", "critical error", "virus", "blocked", "bloque"
     };
     // Au moins 9 chiffres séparés par des espaces / points / tirets : un numéro de téléphone.
@@ -68,9 +81,12 @@ public static class Detecteur
         {
             if (CharUnicodeInfo.GetUnicodeCategory(c) == UnicodeCategory.NonSpacingMark) continue;
             if (c == '​') continue; // espace invisible dans « Microsoft​ Edge »
-            sb.Append(c == '’' ? '\'' : c);
+            if (c == '’') { sb.Append('\''); continue; }
+            // « Windows-Defender », « Pare_feu », « Alerte|Sécurité » : séparateurs = espaces
+            if (c == '-' || c == '_' || c == '|' || c == '–' || c == '—' || c == '.') { sb.Append(' '); continue; }
+            sb.Append(c);
         }
-        return sb.ToString();
+        return Regex.Replace(sb.ToString(), @"\s+", " ");
     }
 
     static bool Contient(string t, string[] mots)
@@ -86,6 +102,7 @@ public static class Detecteur
         string t = Normaliser(titre);
         bool tel = Telephone.IsMatch(titre);
         if (Contient(t, Forts)) return true;
+        if (Contient(t, Marques) && Contient(t, Alarmes)) return true;
         if (Contient(t, Faibles) && (pleinEcran || tel)) return true;
         if (tel && pleinEcran) return true;
         return false;
